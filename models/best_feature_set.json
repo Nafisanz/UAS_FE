@@ -1,0 +1,5 @@
+{
+  "NB": "tfidf_word",
+  "SVM": "tfidf_word",
+  "LR": "tfidf_word"
+}
