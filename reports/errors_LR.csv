@@ -522,11 +522,6 @@ https://lists.sourceforge.net/lists/listinfo/spamassassin-sightings
 ",1,0,False Negative (phishing lolos)
 thanks for letting me know daughter artillery imitation is the sincerest form of television . - fred allen ( 1894 - 1956 ) he would make a lovely corpse . - charles dickens ( 1812 - 1870 ) you ' re never too old to become younger . mae west ( 1892 - 1980 ),1,0,False Negative (phishing lolos)
 one more . . . http : / / www . cfo . com / article ? article = 6748 i ' ll stop now . jim lokay 4 quest . com jlokay @ 4 quest . com 713 - 524 - 8085,0,1,False Positive (aman dikira phishing)
-"this just struck me as odd, but interesting in a way i guess.http://www.lifegem.com/index.htm
-What is a LifeGem?A LifeGem is a certified, high quality diamond created from the carbon of 
-your loved one as a memorial to their unique and wonderful life.
-Chris
-http://xent.com/mailman/listinfo/fork",0,1,False Positive (aman dikira phishing)
 "if (window.Event) // Only Netscape will have the CAPITAL E.
   document.captureEvents(Event.MOUSEUP); // catch the mouse up event
 function nocontextmenu()  // this function only applies to IE4, ignored otherwise.

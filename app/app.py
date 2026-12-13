@@ -31,7 +31,31 @@ EXAMPLES = {
                           "Please review the attached notes before then. Thanks!",
 }
 
-st.set_page_config(page_title="Phishing Email Detector", page_icon="🎣", layout="wide")
+st.set_page_config(
+    page_title="Phishing Email Detector",
+    page_icon="🎣",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+plt.rcParams.update({
+    "figure.facecolor": "#211526",
+    "axes.facecolor": "#211526",
+    "axes.edgecolor": "#76576f",
+    "axes.labelcolor": "#e4cddd",
+    "axes.titlecolor": "#fff4f5",
+    "xtick.color": "#c3adbf",
+    "ytick.color": "#c3adbf",
+    "text.color": "#f5edf6",
+    "grid.color": "#493449",
+    "axes.prop_cycle": plt.cycler(color=["#ff806e", "#c084fc", "#ffc267"]),
+})
+
+style_path = Path(__file__).with_name("style.css")
+st.markdown(
+    f"<style>{style_path.read_text(encoding='utf-8')}</style>",
+    unsafe_allow_html=True,
+)
 
 
 @st.cache_resource
@@ -137,7 +161,7 @@ elif page == "Perbandingan Model":
     st.subheader(f"Tabel ablation ({metric}, test set)")
     pivot = res.pivot(index="feature_set", columns="model", values=metric)
     pivot = pivot.reindex([FS_NAMES[f] for f in FS_NAMES if FS_NAMES[f] in pivot.index])
-    st.dataframe(pivot.style.format("{:.4f}").background_gradient(cmap="Greens", axis=None), width="stretch")
+    st.dataframe(    pivot.style.format("{:.4f}").background_gradient(cmap="OrRd", axis=None), width="stretch")
     st.bar_chart(pivot)
 
     st.subheader("Waktu komputasi")
@@ -155,7 +179,8 @@ elif page == "Perbandingan Model":
                 st.markdown(f"**{MODEL_NAMES[m]}**  \n{FS_NAMES.get(s['feature_set'])}")
                 fig, ax = plt.subplots(figsize=(3.4, 3.2))
                 ConfusionMatrixDisplay.from_predictions(
-                    s["y_true"], s["y_pred"], display_labels=["Aman", "Phishing"], ax=ax, colorbar=False)
+                    s["y_true"], s["y_pred"], display_labels=["Aman", "Phishing"], ax=ax,
+                    colorbar=False, cmap="OrRd")
                 st.pyplot(fig)
         g1, g2 = st.columns(2)
         fig1, ax1 = plt.subplots()

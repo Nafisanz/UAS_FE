@@ -30,6 +30,7 @@ notebooks/01_eda.ipynb  EDA (jalankan dulu sebelum training; grafik tersimpan di
 src/preprocessing.py   load + cleaning     src/features.py   fitur handcrafted
 src/pipelines.py       pipeline per skenario  src/evaluate.py  metrik, McNemar, top fitur
 src/train.py           eksperimen ablation    app/app.py       web app
+                                             app/style.css    styling web app
 ```
 
 ## Catatan metodologi
