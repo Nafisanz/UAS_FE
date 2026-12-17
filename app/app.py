@@ -86,7 +86,15 @@ def predict(pipe, text: str):
 models = load_models()
 results, scores, mcnemar, best_fs = load_artifacts()
 
-st.sidebar.title("🎣 Phishing Detector")
+st.sidebar.markdown(
+    """
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-icon" aria-hidden="true">✉</span>
+      <span><strong>Inbox Shield</strong><small>EMAIL SECURITY LAB</small></span>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 page = st.sidebar.radio("Menu", ["Deteksi Email", "Perbandingan Model", "Eksplorasi Fitur", "Tentang"])
 
 if not models:
@@ -95,7 +103,40 @@ if not models:
 
 # ------------------------------------------------------------------ Deteksi
 if page == "Deteksi Email":
-    st.title("Deteksi Email Phishing")
+    st.markdown(
+        f"""
+        <section class="mail-hero">
+          <div class="mail-hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> EMAIL SECURITY • ANALISIS CERDAS</div>
+            <h1>Kenali email berbahaya,<br><em>sebelum terlambat.</em></h1>
+            <p>Periksa isi pesan, tautan, dan pola mencurigakan dengan model machine learning.</p>
+            <div class="hero-tags">
+              <span>✦ Analisis cepat</span><span>⌁ Pemeriksaan tautan</span><span>◎ {len(models)} model tersedia</span>
+            </div>
+          </div>
+          <div class="mail-hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-mail">
+              <svg viewBox="0 0 120 96" role="img">
+                <defs>
+                  <linearGradient id="mailGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffab91"/>
+                    <stop offset="100%" stop-color="#c084fc"/>
+                  </linearGradient>
+                </defs>
+                <rect x="9" y="17" width="102" height="66" rx="17" fill="url(#mailGradient)"/>
+                <path d="M17 29 60 61l43-32" fill="none" stroke="#fff4f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="m18 73 29-25m55 25L73 48" fill="none" stroke="#fff4f5" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+              </svg>
+            </div>
+            <div class="float-card inbox-card"><span class="mini-icon">✉</span><span><b>Inbox</b><small>Pesan siap diperiksa</small></span><i>01</i></div>
+            <div class="float-card shield-card"><span class="shield-check">✓</span><span><b>Link check</b><small>Analisis aktif</small></span></div>
+            <span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span>
+          </div>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
     c1, c2 = st.columns([3, 1])
     with c2:
         model_key = st.selectbox("Model", list(models), format_func=MODEL_NAMES.get)
@@ -146,6 +187,39 @@ if page == "Deteksi Email":
             if not found:
                 st.info("Tidak ada indikator handcrafted yang menonjol.")
             st.caption(f"{len(ind['urls'])} URL terdeteksi.")
+
+    st.markdown(
+        """
+        <section class="phish-footer">
+          <div class="phish-footer-copy">
+            <div class="footer-kicker"><span>✦</span> KENALI POLANYA</div>
+            <h2>Jangan biarkan umpan<br>masuk ke inbox.</h2>
+            <p>Email phishing sering menyamar sebagai pesan biasa. Perhatikan tanda-tanda kecil sebelum mengeklik.</p>
+            <div class="phish-bubbles">
+              <span class="phish-bubble bubble-urgent">⚡ Nada mendesak</span>
+              <span class="phish-bubble bubble-link">↗ Tautan asing</span>
+              <span class="phish-bubble bubble-password">⌑ Minta kata sandi</span>
+            </div>
+          </div>
+          <div class="phish-footer-art" role="img" aria-label="Ilustrasi email mencurigakan">
+            <span class="bubble-orb orb-a"></span><span class="bubble-orb orb-b"></span>
+            <span class="bubble-orb orb-c"></span><span class="bubble-orb orb-d"></span>
+            <div class="phish-mail-card">
+              <div class="phish-mail-top"><span class="mail-avatar">?</span><span><b>Account Support</b><small>support@unknown-mail.test</small></span><i>BARU</i></div>
+              <div class="phish-mail-content">
+                <strong>Verifikasi akun Anda sekarang!</strong>
+                <span>Akun Anda akan dinonaktifkan. Klik untuk memulihkan akses.</span>
+                <div class="fake-link">login-example.invalid <b>↗</b></div>
+              </div>
+              <div class="phish-flag"><span>!</span> Pesan mencurigakan</div>
+            </div>
+            <span class="footer-sparkle sparkle-left">✦</span>
+            <span class="footer-sparkle sparkle-right">✧</span>
+          </div>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
 
 # ------------------------------------------------------------------ Perbandingan
 elif page == "Perbandingan Model":
@@ -234,3 +308,13 @@ Logistic Regression pada deteksi email phishing.
 
 > Aplikasi ini untuk tujuan akademik. Jangan dijadikan satu-satunya filter keamanan email.
 """)
+
+st.markdown(
+    """
+    <footer class="project-footer">
+      <p class="project-footer-title">Project Feature Engineering Kelompok 4. Deteksi Email Phishing</p>
+      <p class="project-footer-members">Aisha-Jauhar-Yasa-Azzahra-Nafisa</p>
+    </footer>
+    """,
+    unsafe_allow_html=True,
+)
