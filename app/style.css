@@ -669,12 +669,13 @@ hr {
 }
 
 .block-container {
+    padding-top: 5rem;
     padding-bottom: 1rem;
 }
 
 @media (max-width: 700px) {
     .block-container {
-        padding-top: 1.5rem;
+        padding-top: 4.5rem;
         padding-bottom: 0.75rem;
     }
 
